@@ -199,11 +199,9 @@ const nav = [
   ["Home", "home"],
   ["Services", "services"],
   ["About Us", "about"],
-  ["Process", "process"],
   ["Our Work", "work"],
   ["Packages", "packages"],
   ["FAQ", "faq"],
-  ["Contact", "contact"],
 ];
 
 const heroBars = [
@@ -264,6 +262,9 @@ export default function BusinessGrowthSchool() {
             ))}
           </nav>
           <div className="hdr-actions">
+            <a href={`tel:+${PHONE_WA}`} className="hdr-phone">
+              <Phone size={15} /> {PHONE_DISPLAY}
+            </a>
             <a href="#contact" className="btn primary">Talk to Our Team</a>
           </div>
           <button
@@ -299,11 +300,13 @@ export default function BusinessGrowthSchool() {
                 Grow Your Business with <span className="hl">Smarter Digital Marketing.</span>
               </h1>
               <p className="sub">
-                Build your online presence, reach more potential customers and strengthen your business with practical, results-oriented digital marketing solutions.
+                Establish a strong online presence, attract more potential customers and grow your business with custom websites, SEO, Google Business Profile optimization and targeted digital advertising.
               </p>
-              <p className="sub-detail">
-                Business Growth School helps businesses establish and grow their digital presence through website development, search engine optimization, Google Business Profile management and targeted advertising.
-              </p>
+              <ul className="hero-points">
+                <li><CheckCircle2 size={16} /> Websites &amp; Landing Pages</li>
+                <li><CheckCircle2 size={16} /> Google Business &amp; SEO</li>
+                <li><CheckCircle2 size={16} /> Meta &amp; Google Ads</li>
+              </ul>
               <div className="cta-row">
                 <a href="#services" className="btn primary">
                   Explore Our Services <ArrowRight size={17} />
@@ -311,33 +314,49 @@ export default function BusinessGrowthSchool() {
                 <a href="#contact" className="btn ghost">Talk to Our Team</a>
               </div>
               <div className="hero-meta">
-                <span><MapPin size={16} /> Based in Kalyan, Mumbai, Maharashtra</span>
+                <span><MapPin size={16} /> Kalyan, Mumbai, Maharashtra</span>
                 <span><Phone size={16} /> {PHONE_DISPLAY}</span>
               </div>
             </div>
 
-            <div className="growth" aria-hidden="true">
-              <div className="growth-top">
-                <span className="growth-pill"><i /> Digital Growth Channels</span>
-                <span className="growth-trend"><ArrowUpRight size={15} /> Learn · Apply · Grow</span>
-              </div>
-              <div className="growth-chart">
-                <div className="bars">
+            <div className="hero-visual" aria-hidden="true">
+              <div className="growth">
+                <div className="growth-top">
+                  <span className="growth-pill"><i /> Digital Growth Channels</span>
+                  <span className="growth-trend"><ArrowUpRight size={14} /> Learn · Apply · Grow</span>
+                </div>
+                <div className="growth-chart">
+                  <div className="bars">
+                    {heroBars.map((b) => (
+                      <div className="bar-col" key={b.label}>
+                        <span className="bar-fill" style={{ height: `${b.h}%` }} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="growth-labels">
                   {heroBars.map((b) => (
-                    <div className="bar-col" key={b.label}>
-                      <span className="bar-fill" style={{ height: `${b.h}%` }} />
-                    </div>
+                    <span key={b.label}>{b.label}</span>
                   ))}
                 </div>
-              </div>
-              <div className="growth-labels">
-                {heroBars.map((b) => (
-                  <span key={b.label}>{b.label}</span>
-                ))}
-              </div>
-              <div className="cap">
-                <span>Website · Visibility · Leads</span>
-                <b>Digital Skills for a Bigger Business</b>
+                <div className="growth-metrics">
+                  <div className="growth-metric">
+                    <strong>Websites</strong>
+                    <span>Built for trust</span>
+                  </div>
+                  <div className="growth-metric">
+                    <strong>Visibility</strong>
+                    <span>Search &amp; Maps</span>
+                  </div>
+                  <div className="growth-metric">
+                    <strong>Enquiries</strong>
+                    <span>Targeted ads</span>
+                  </div>
+                </div>
+                <div className="cap">
+                  <span>Website · Visibility · Leads</span>
+                  <b>Digital Skills for a Bigger Business</b>
+                </div>
               </div>
             </div>
           </div>
