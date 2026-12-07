@@ -670,23 +670,23 @@ export default function BusinessGrowthSchool() {
 
             <form className="form" onSubmit={submit}>
               <div className="form-row">
-                <label>
+                <label htmlFor="contact-name">
                   Full Name
-                  <input required placeholder="Your name" value={form.name} onChange={set("name")} autoComplete="name" />
+                  <input id="contact-name" name="name" required placeholder="Your name" value={form.name} onChange={set("name")} autoComplete="name" />
                 </label>
-                <label>
+                <label htmlFor="contact-business">
                   Business Name
-                  <input placeholder="Your business or brand" value={form.business} onChange={set("business")} />
+                  <input id="contact-business" name="business" placeholder="Your business or brand" value={form.business} onChange={set("business")} autoComplete="organization" />
                 </label>
               </div>
               <div className="form-row">
-                <label>
+                <label htmlFor="contact-phone">
                   Phone Number
-                  <input required type="tel" placeholder="+91 98XXX XXXXX" value={form.phone} onChange={set("phone")} autoComplete="tel" />
+                  <input id="contact-phone" name="phone" required type="tel" placeholder="+91 98XXX XXXXX" value={form.phone} onChange={set("phone")} autoComplete="tel" />
                 </label>
-                <label>
+                <label htmlFor="contact-service">
                   Service Required
-                  <select required value={form.service} onChange={set("service")}>
+                  <select id="contact-service" name="service" required value={form.service} onChange={set("service")}>
                     <option value="">Select a service</option>
                     {services.map((s) => (
                       <option key={s.title} value={s.title}>{s.title}</option>
@@ -694,9 +694,11 @@ export default function BusinessGrowthSchool() {
                   </select>
                 </label>
               </div>
-              <label>
+              <label htmlFor="contact-message">
                 Message
                 <textarea
+                  id="contact-message"
+                  name="message"
                   rows={4}
                   placeholder="Tell us briefly about your business and what you'd like to achieve..."
                   value={form.message}
